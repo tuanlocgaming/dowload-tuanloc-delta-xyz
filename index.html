@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUANLOC GAMING - DELTA DOWNLOAD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#30205c,#0b0915 65%);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  width:100%;max-width:430px;
+  background:#171329;
+  border:1px solid #49377c;
+  border-radius:25px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:0 15px 50px #0009;
+}
+.logo{
+  width:105px;height:105px;
+  border-radius:25px;
+  object-fit:cover;
+  border:2px solid #a98aff;
+  box-shadow:0 0 25px #865bff66;
+}
+h1{font-size:25px;margin:18px 0 8px}
+.sub{color:#b9afd5;font-size:14px;line-height:1.6}
+.version{
+  display:inline-block;
+  margin:18px 0;
+  padding:8px 15px;
+  border-radius:20px;
+  background:#30234f;
+  color:#c9b5ff;
+  font-size:13px;
+}
+.info{
+  display:flex;
+  justify-content:space-between;
+  background:#211b38;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  font-size:13px;
+}
+.info span:last-child{color:#d4c3ff}
+.btn{
+  display:block;width:100%;
+  padding:16px;
+  margin-top:14px;
+  border-radius:13px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:15px;
+  border:none;
+  cursor:pointer;
+}
+.install{background:linear-gradient(90deg,#7949ed,#a16cff);color:white}
+.download{background:#29223f;color:white;border:1px solid #8063bd}
+.note{font-size:12px;color:#9589b3;margin-top:20px;line-height:1.6}
+.footer{font-size:12px;color:#756b91;margin-top:25px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <img class="logo" src="delta.png" alt="Delta icon">
+
+  <h1>DELTA DOWNLOAD</h1>
+  <p class="sub">TUANLOC GAMING<br>Tải xuống và cài đặt Delta</p>
+
+  <div class="version">VERSION 2.750.2040</div>
+
+  <div class="info">
+    <span>Dung lượng</span>
+    <span>158.4 MB</span>
+  </div>
+
+  <div class="info">
+    <span>Ngày cập nhật</span>
+    <span>28/12/2026</span>
+  </div>
+
+  <a class="btn install" id="installBtn" href="#">
+    CÀI TRỰC TIẾP (iTMS)
+  </a>
+
+  <a class="btn download" id="downloadBtn" href="#">
+    TẢI FILE IPA VỀ MÁY
+  </a>
+
+  <p class="note">
+    Hãy sử dụng bản ứng dụng có nguồn gốc rõ ràng
+    và được chủ sở hữu cho phép phân phối.
+  </p>
+
+  <div class="footer">© 2026 TUANLOC GAMING</div>
+
+</div>
+
+<script>
+// DÁN LINK MANIFEST PLIST VÀO ĐÂY
+const MANIFEST_URL = "";
+
+// DÁN LINK FILE IPA VÀO ĐÂY
+const IPA_DIRECT_URL = "";
+
+document.getElementById("installBtn").onclick = function(e){
+  e.preventDefault();
+
+  if(!MANIFEST_URL){
+    alert("Chưa có link manifest.plist để cài đặt iTMS.");
+    return;
+  }
+
+  location.href =
+    "itms-services://?action=download-manifest&url="
+    + encodeURIComponent(MANIFEST_URL);
+};
+
+document.getElementById("downloadBtn").onclick = function(e){
+  e.preventDefault();
+
+  if(!IPA_DIRECT_URL){
+    alert("Chưa có link file IPA để tải xuống.");
+    return;
+  }
+
+  window.location.href = IPA_DIRECT_URL;
+};
+</script>
+
+</body>
+</html>
